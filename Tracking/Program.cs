@@ -1,4 +1,21 @@
+using Microsoft.EntityFrameworkCore;
+using Tracking.Data;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddControllersWithViews()
+    .AddRazorRuntimeCompilation();
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+{
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection")
+    );
+
+    options.EnableSensitiveDataLogging(); // mostra valores
+    options.LogTo(Console.WriteLine);     // mostra SQL no Output
+});
+
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();

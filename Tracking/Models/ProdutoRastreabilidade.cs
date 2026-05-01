@@ -3,13 +3,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Tracking.Models
 {
-    [Table("Produtos")]
+    [Table("ProdutoRastreabilidade")]
     public class ProdutoRastreabilidade
     {
         [Required]
         public int Id { get; set; }
         [Required]
-        public string DataRegistro { get; set; }
+        public DateOnly DataRegistro { get; set; }
         [Required]
         public string NomeProduto { get; set; }
         [Required]

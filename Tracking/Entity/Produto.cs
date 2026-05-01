@@ -6,7 +6,7 @@ namespace Tracking.Entity
     {
         public int Id { get; set; }
         public string ExternalId { get; set; }
-        public string ?DataRegistro { get; set; }
+        public DateOnly DataRegistro { get; set; }
         public string NomeProduto { get; set; }
         public string NomeFornecedor { get; set; }
         public string OrgaoFiscalizador { get; set; }

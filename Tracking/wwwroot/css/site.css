@@ -18,5 +18,8 @@ html {
 }
 
 body {
-  margin-bottom: 60px;
+    background-image: url("/images/fundo1.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }

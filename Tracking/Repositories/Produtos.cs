@@ -20,15 +20,15 @@ namespace Tracking.Repositories
 
         public async Task DeleteProdutoAsync(int id)
         {
-            var ProdutoExistente = await GetProdutoByIdAsync(id);
-            if (ProdutoExistente != null) {
+            var ProdutoExistente = await _context.ProdutoRastreabilidade.FindAsync(id);
+            if (ProdutoExistente == null) {
                 throw new Exception($"Produto com o Id {id}, não encontrado.");
             }
             _context.ProdutoRastreabilidade.Remove(ProdutoExistente);
             await _context.SaveChangesAsync();
 
         }
-
+        
         public async Task<ProdutoRastreabilidade> GetProdutoByIdAsync(int id)
         {
             return await _context.ProdutoRastreabilidade.FirstOrDefaultAsync(x => x.Id == id);

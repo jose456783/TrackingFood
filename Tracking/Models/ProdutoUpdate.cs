@@ -9,7 +9,7 @@ namespace Tracking.Models
         [Required]
         public int Id { get; set; }
         [Required]
-        public string DataRegistro { get; set; }
+        public DateOnly DataRegistro { get; set; }
         [Required]
         public string NomeProduto { get; set; }
         [Required]

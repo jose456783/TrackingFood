@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Azure.Core;
+using Microsoft.AspNetCore.Mvc;
 
 using Tracking.Entity;
 using Tracking.Models;
@@ -49,7 +50,6 @@ namespace Tracking.Controllers
         }
 
 
-
         [HttpPost]
         public async Task<IActionResult> Alterar(ProdutoUpdate request)
         {
@@ -68,6 +68,20 @@ namespace Tracking.Controllers
 
         }
 
+        public async Task<IActionResult> ApagarConfirmacao(int id)
+        {
+            ProdutoRastreabilidade produtos = await _context.GetProdutoByIdAsync(id);
+            return View(produtos);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> ApagarProduto(int id)
+        {
+            await _context.DeleteProdutoAsync(id);
+            return RedirectToAction("Index");
+        }
+
+       
 
     }
 }

@@ -6,27 +6,30 @@
     ViewData["Title"] = "Clientes Cadastrados";
 }
 
-<div class="page">
+<div class="container mt-5">
 
-    <div class="page-header">
-        <h1>Produtos</h1>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Produtos</h2>
 
-        <a class="btn btn-primary"
+        <a class="btn btn-success"
            asp-controller="Produto"
            asp-action="Criar">
-            Adicionar Produto
+           + Adicionar Produto
         </a>
     </div>
 
-    <div class="page-content">
+    <div class="card shadow-sm">
+      <div class="card-body">
+            <div class="table-responsive">
 
-        <table class="table table-striped align-middle">
-            <thead>
+                <table class="table table-hover align-middle table-sm">
+            <thead class="table-dark">
                 <tr>
                    
                     <th>#</th>
                     <th>Nome Produto</th>
                     <th>Data Registro</th>
+                    <th>Fornecedor</th>
                     <th>Orgão Fiscalizador</th>
                     <th class="text-end">Ações</th>
                 </tr>
@@ -45,17 +48,17 @@
                             <td>@produto.OrgaoFiscalizador</td>
                             
                             <td class="text-end">
-                                <a class="btn btn-sm btn-primary"
+                                <a class="btn btn-sm btn-outline-primary"
                                    asp-controller="Produto"
                                    asp-action="Editar"
                                    asp-route-id="@produto.Id">
                                            Editar                                                                                   
                                 </a>
 
-                                <a class="btn btn-sm btn-danger"
+                                <a class="btn btn-sm btn-outline-danger"
                                    asp-controller="Produto"
                                    asp-action="ApagarConfirmacao"
-                                   asp-route-id="">
+                                   asp-route-id="@produto.Id">
                                     Apagar
                                 </a>
                             </td>
@@ -70,8 +73,10 @@
                         </td>
                     </tr>
                 }
-            </tbody>
-        </table>
+             </tbody>
+            </table>
+          </div>
+       </div>
 
     </div>
 </div>

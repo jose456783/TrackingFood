@@ -20,18 +20,18 @@ namespace Tracking.Repositories
 
         public async Task DeleteProdutoAsync(int id)
         {
-            var ProdutoExistente = await GetProdutoByIdAsync(id);
-            if (ProdutoExistente != null) {
+            var ProdutoExistente = await _context.ProdutoRastreabilidade.FindAsync(id);
+            if (ProdutoExistente == null) {
                 throw new Exception($"Produto com o Id {id}, não encontrado.");
             }
             _context.ProdutoRastreabilidade.Remove(ProdutoExistente);
             await _context.SaveChangesAsync();
 
         }
-
+        
         public async Task<ProdutoRastreabilidade> GetProdutoByIdAsync(int id)
         {
-            return await _context.ProdutoRastreabilidade.FirstOrDefaultAsync(x => x.ID == id);
+            return await _context.ProdutoRastreabilidade.FirstOrDefaultAsync(x => x.Id == id);
         }
 
         public async Task<IEnumerable<ProdutoRastreabilidade>> GetProdutosAsync()
@@ -41,7 +41,7 @@ namespace Tracking.Repositories
 
         public async Task UpdateProdutoAsync(ProdutoRastreabilidade produto)
         {
-            var PrudutoExistente = await GetProdutoByIdAsync(produto.ID) ?? throw new Exception("Houve um erro na atualização do produto ");
+            var PrudutoExistente = await GetProdutoByIdAsync(produto.Id) ?? throw new Exception("Houve um erro na atualização do produto ");
             PrudutoExistente.NomeProduto = produto.NomeProduto;
             PrudutoExistente.NomeFornecedor = produto.NomeFornecedor;
             PrudutoExistente.OrgaoFiscalizador = produto.OrgaoFiscalizador;

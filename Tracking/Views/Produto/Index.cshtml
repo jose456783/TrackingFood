@@ -1,0 +1,82 @@
+﻿
+
+@model IEnumerable<ProdutoRastreabilidade>
+
+@{
+    ViewData["Title"] = "Clientes Cadastrados";
+}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Produtos</h2>
+
+        <a class="btn btn-success"
+           asp-controller="Produto"
+           asp-action="Criar">
+           + Adicionar Produto
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle table-sm">
+            <thead class="table-dark">
+                <tr>
+                   
+                    <th>#</th>
+                    <th>Nome Produto</th>
+                    <th>Data Registro</th>
+                    <th>Fornecedor</th>
+                    <th>Orgão Fiscalizador</th>
+                    <th class="text-end">Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var produto in Model)
+                    {
+                        <tr>
+                            <td>@produto.Id</td>
+                            <td>@produto.NomeProduto</td>
+                            <td>@produto.DataRegistro</td>
+                            <td>@produto.NomeFornecedor</td>
+                            <td>@produto.OrgaoFiscalizador</td>
+                            
+                            <td class="text-end">
+                                <a class="btn btn-sm btn-outline-primary"
+                                   asp-controller="Produto"
+                                   asp-action="Editar"
+                                   asp-route-id="@produto.Id">
+                                           Editar                                                                                   
+                                </a>
+
+                                <a class="btn btn-sm btn-outline-danger"
+                                   asp-controller="Produto"
+                                   asp-action="ApagarConfirmacao"
+                                   asp-route-id="@produto.Id">
+                                    Apagar
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">
+                            Nenhum produto cadastrado
+                        </td>
+                    </tr>
+                }
+             </tbody>
+            </table>
+          </div>
+       </div>
+
+    </div>
+</div>

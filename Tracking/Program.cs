@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Tracking.Data;
+using Tracking.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +16,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.EnableSensitiveDataLogging(); // mostra valores
     options.LogTo(Console.WriteLine);     // mostra SQL no Output
 });
+
+builder.Services.AddScoped<IProduto, Produtos>();
 
 
 // Add services to the container.
@@ -41,4 +44,4 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
-app.Run();
+app.Run("http://0.0.0.0:5216");

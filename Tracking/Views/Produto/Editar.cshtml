@@ -1,0 +1,49 @@
+﻿@using Tracking.Models;
+@model ProdutoRastreabilidade
+
+
+@{
+    ViewData["Title"] = "Clientes Cadastrados";
+}
+
+<div class="text-center">
+
+    <h1 class="display-4"> Editar Produtos.</h1>
+
+</div>
+
+<form asp-controller="Produto" asp-action="Alterar" method="post">
+     <input type="hidden" asp-for="Id" /> 
+
+
+
+    <div class="form-group">
+        <label for="DataRegistro">Data de registro</label>
+        <input type="text" asp-for="DataRegistro" class="form-control" placeholder="Campo data registro">
+
+
+
+    </div>
+
+    <div class="form-group">
+        <label for="NomeProduto">Nome do produto</label>
+        <input type="text" asp-for="NomeProduto" class="form-control" placeholder="Campo nome do produtol">
+
+    </div>
+
+    <div class="form-group">
+        <label for=" NomeFornecedor "> Nome do fornecedor </label>
+        <input type="text" asp-for="NomeFornecedor" class="form-control" placeholder="Campo  nome do fornecedor ">
+        @* <span asp-validation-for="Document" class="text-danger"></span> *@
+
+
+    </div>
+    <div class="form-group">
+        <label for=" OrgaoFiscalizador "> Orgao fiscalizador </label>
+        <input type="text" asp-for="OrgaoFiscalizador" class="form-control" placeholder="Nome  orgão fiscalizador ">
+
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100 mb-2"  >Alterar</button>
+    <a class="btn btn-secondary w-100 mb-2" asp-controller="Produto" asp-action="Index" role="button">Voltar</a>
+</form>

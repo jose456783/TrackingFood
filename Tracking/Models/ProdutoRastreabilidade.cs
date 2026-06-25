@@ -1,11 +1,22 @@
-﻿namespace Tracking.Models
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Tracking.Models
 {
+    [Table("ProdutoRastreabilidade")]
     public class ProdutoRastreabilidade
     {
-        public int ID { get; set; }
-        public string DataRegistro { get; set; }
+        [Required]
+        public int Id { get; set; }
+        [Required]
+        public DateOnly DataRegistro { get; set; }
+        [Required]
         public string NomeProduto { get; set; }
+        [Required]
         public string NomeFornecedor { get; set; }
+        [Required]
         public string OrgaoFiscalizador { get; set; }
+         
+
     }
 }

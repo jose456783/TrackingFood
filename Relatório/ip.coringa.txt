@@ -1,0 +1,86 @@
+# 📡 Acesso à Aplicação ASP.NET via Dispositivo Móvel na Rede Local
+
+## 📌 Contexto
+
+Durante o desenvolvimento de uma aplicação utilizando ASP.NET, surgiu a necessidade de testar o comportamento da interface em dispositivos móveis reais. Inicialmente, a aplicação estava acessível apenas via `localhost`, o que restringia o acesso ao próprio computador de desenvolvimento.
+
+---
+
+## ❗ Problema Identificado
+
+Ao tentar acessar a aplicação pelo celular utilizando o endereço IP da máquina, foi exibida a mensagem:
+
+> "Não é possível acessar esse site"
+
+Isso ocorreu porque, por padrão, o servidor web da aplicação (Kestrel) estava configurado para escutar apenas no endereço `localhost` (127.0.0.1), impedindo conexões externas.
+
+---
+
+## 🧠 Análise Técnica
+
+O endereço `localhost` é uma interface de loopback, ou seja, limita o acesso à própria máquina. Para permitir conexões externas dentro da rede local, é necessário configurar o servidor para escutar em todas as interfaces de rede disponíveis.
+
+---
+
+## 🔧 Solução Aplicada
+
+A configuração foi ajustada no arquivo `Program.cs`, alterando a inicialização da aplicação para:
+
+```csharp
+app.Run("http://0.0.0.0:5216");
+```
+
+---
+
+## 📡 Explicação da Solução
+
+O endereço `0.0.0.0` indica que o servidor deve escutar em todas as interfaces de rede da máquina, incluindo:
+
+* `127.0.0.1` (localhost)
+* `192.168.x.x` (rede local)
+* outras interfaces disponíveis
+
+---
+
+## 🧪 Validação
+
+Após a alteração:
+
+1. A aplicação continuou acessível via:
+
+   * http://localhost:5216
+
+2. Passou a ser acessível via dispositivos na mesma rede:
+
+   * http://192.168.0.163:5216
+
+3. O acesso via celular foi realizado com sucesso utilizando o navegador móvel.
+
+---
+
+## ⚠️ Pontos de Atenção
+
+* O dispositivo móvel deve estar na mesma rede Wi-Fi da máquina
+* O firewall pode bloquear conexões externas (caso necessário, liberar a porta utilizada)
+* Evitar uso de HTTPS em ambiente local devido a certificados não confiáveis
+
+---
+
+## 🚀 Resultado
+
+A aplicação passou a ser testável em dispositivos reais, permitindo validar responsividade, usabilidade e experiência do usuário em ambiente móvel.
+
+---
+
+## 💡 Aprendizados
+
+* Diferença entre `localhost` e IP de rede local
+* Funcionamento básico de servidores web (Kestrel)
+* Importância do binding de rede (`0.0.0.0`)
+* Diagnóstico de problemas de conectividade
+
+---
+
+## 🏁 Conclusão
+
+A alteração do binding do servidor foi essencial para permitir testes mais realistas da aplicação, aproximando o ambiente de desenvolvimento de um cenário de uso real.
